@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" styleClass="root-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.safevoice.controller.AdminDashboardController">
+    <padding>
+        <Insets bottom="16" left="16" right="16" top="16"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="welcomeLabel" styleClass="section-title" text="Admin Dashboard"/>
+        <Label fx:id="activeCountLabel" styleClass="hint-label" text="Active cases: 0"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Button onAction="#logout" styleClass="link-button" text="Logout"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="filter-bar">
+        <ComboBox fx:id="categoryFilter" onAction="#applyFilters" promptText="Category"/>
+        <ComboBox fx:id="priorityFilter" onAction="#applyFilters" promptText="Priority"/>
+        <ComboBox fx:id="statusFilter" onAction="#applyFilters" promptText="Status"/>
+        <TextField fx:id="searchField" onAction="#applyFilters" promptText="Search by Report ID" HBox.hgrow="ALWAYS"/>
+        <Button onAction="#applyFilters" styleClass="secondary-button" text="Apply Filters"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.65" VBox.vgrow="ALWAYS">
+        <VBox spacing="8">
+            <Label styleClass="subsection-title" text="Case Records"/>
+            <TableView fx:id="reportsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" prefWidth="80" text="ID"/>
+                    <TableColumn fx:id="titleColumn" prefWidth="180" text="Title"/>
+                    <TableColumn fx:id="categoryColumn" prefWidth="120" text="Category"/>
+                    <TableColumn fx:id="priorityColumn" prefWidth="90" text="Priority"/>
+                    <TableColumn fx:id="statusColumn" prefWidth="110" text="Status"/>
+                    <TableColumn fx:id="dateColumn" prefWidth="140" text="Date"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="12" styleClass="action-panel">
+            <Label styleClass="subsection-title" text="Update Selected Report"/>
+            <Label styleClass="field-label" text="New Status"/>
+            <ComboBox fx:id="statusUpdateCombo" maxWidth="Infinity"/>
+            <Label styleClass="field-label" text="Admin Notes / Response"/>
+            <TextArea fx:id="adminNotesArea" prefRowCount="6" promptText="Add notes visible to the user when tracking their report..." wrapText="true"/>
+            <Button maxWidth="Infinity" onAction="#updateSelectedReport" styleClass="primary-button" text="Update Report"/>
+
+            <Label styleClass="subsection-title" text="Audit Trail (logs.txt)"/>
+            <TextField fx:id="logSearchField" onAction="#refreshAuditLogs" promptText="Filter audit logs..." HBox.hgrow="ALWAYS"/>
+            <ListView fx:id="auditLogList" prefHeight="140" styleClass="log-list" VBox.vgrow="ALWAYS"/>
+            <Button maxWidth="Infinity" onAction="#refreshAuditLogs" styleClass="secondary-button" text="Refresh Audit Logs"/>
+        </VBox>
+    </SplitPane>
+</VBox>

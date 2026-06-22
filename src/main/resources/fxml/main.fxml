@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.TextFlow?>
+<?import javafx.scene.text.Text?>
+
+<VBox alignment="CENTER" spacing="40" styleClass="main-container, root-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.safevoice.controller.MainController">
+    <padding>
+        <Insets bottom="60" left="60" right="60" top="60"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="12" styleClass="hero-section">
+        <Label styleClass="app-badge" text="SECURE &amp; ENCRYPTED"/>
+        <Label styleClass="app-title" text="SafeVoice"/>
+        <Label styleClass="subtitle" text="Anonymous Campus Reporting System"/>
+        <TextFlow textAlignment="CENTER" styleClass="hero-text-flow">
+            <Text styleClass="hero-text" text="Empowering students to keep their campus safe. Report issues, track statuses, or manage data with complete confidentiality."/>
+        </TextFlow>
+    </VBox>
+
+    <HBox alignment="CENTER" spacing="24" styleClass="portal-grid">
+        
+        <VBox alignment="TOP_CENTER" spacing="20" styleClass="portal-card" HBox.hgrow="ALWAYS">
+            <Label styleClass="card-title" text="Student Portal"/>
+            <Label styleClass="card-description" text="File an anonymous report or check the real-time status of an issue you previously flagged." wrapText="true" textAlignment="CENTER"/>
+            <VBox spacing="12" alignment="CENTER" styleClass="button-group">
+                <Button fx:id="userPortalButton" maxWidth="Infinity" onAction="#openUserPortal" styleClass="btn, btn-primary" text="Submit New Report"/>
+                <Button maxWidth="Infinity" onAction="#openTrackReport" styleClass="btn, btn-secondary" text="Track Existing Report"/>
+            </VBox>
+        </VBox>
+
+        <VBox alignment="TOP_CENTER" spacing="20" styleClass="portal-card, card-accent" HBox.hgrow="ALWAYS">
+            <Label styleClass="card-title" text="Administrative Portal"/>
+            <Label styleClass="card-description" text="Access authorized incident dashboards, audit system trail logs, and update current case management flags." wrapText="true" textAlignment="CENTER"/>
+            <VBox spacing="12" alignment="CENTER" styleClass="button-group">
+                <Button fx:id="adminPortalButton" maxWidth="Infinity" onAction="#openAdminPortal" styleClass="btn, btn-accent" text="Secure Administrator Login"/>
+            </VBox>
+        </VBox>
+        
+    </HBox>
+
+    <Label styleClass="footer-text" text="SafeVoice Enterprise v2.0 • End-to-End Encrypted System Flow"/>
+</VBox>
