@@ -108,7 +108,7 @@
                         </manifest>
                     </archive>
                     <finalName>safevoice-${project.version}-bundle</finalName>
-                    <appendAssemblyId>false</appendAssemblyId>
+                    <appendAssemblyId>true</appendAssemblyId>
                 </configuration>
                 <executions>
                     <execution>
